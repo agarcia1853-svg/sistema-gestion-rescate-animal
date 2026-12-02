@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca de componentes UI Kit del Sistema de Gestión de Casos de Rescate Animal.">
+    <title>UI Kit | Sistema de Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="#inicio" aria-label="Inicio del UI Kit">
+                <img src="../assets/img/logo-refugio.png"
+                     alt="Logo del refugio animal"
+                     class="brand-logo">
+                <span>Rescate Animal</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="#colores">Colores</a>
+                <a href="#botones">Botones</a>
+                <a href="#formularios">Formularios</a>
+                <a href="#tarjetas">Tarjetas</a>
+                <a href="#alertas">Alertas</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inicio" class="container">
+        <section class="hero">
+            <span class="eyebrow">Sistema de diseño · UI Kit</span>
+            <h1>Biblioteca de componentes</h1>
+            <p>
+                Elementos visuales reutilizables para mantener una
+                identidad gráfica uniforme en el Sistema de Gestión
+                de Casos de Rescate Animal.
+            </p>
+            <a href="#botones" class="btn btn-primary">
+                Explorar componentes
+            </a>
+        </section>
+
+        <section id="colores" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">01 · Identidad visual</span>
+                <h2>Paleta de colores corporativa</h2>
+                <p>Colores definidos mediante variables CSS reutilizables.</p>
+            </div>
+
+            <div class="color-grid">
+                <article class="color-item">
+                    <div class="color-swatch swatch-primary"></div>
+                    <h3>Primario</h3>
+                    <code>#176B87</code>
+                </article>
+
+                <article class="color-item">
+                    <div class="color-swatch swatch-secondary"></div>
+                    <h3>Secundario</h3>
+                    <code>#E7EEF3</code>
+                </article>
+
+                <article class="color-item">
+                    <div class="color-swatch swatch-success"></div>
+                    <h3>Éxito</h3>
+                    <code>#27834A</code>
+                </article>
+
+                <article class="color-item">
+                    <div class="color-swatch swatch-danger"></div>
+                    <h3>Error</h3>
+                    <code>#B83232</code>
+                </article>
+
+                <article class="color-item">
+                    <div class="color-swatch swatch-warning"></div>
+                    <h3>Advertencia</h3>
+                    <code>#D99A25</code>
+                </article>
+            </div>
+        </section>
+
+        <section id="botones" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">02 · Acciones</span>
+                <h2>Botones</h2>
+                <p>Botones reutilizables para las acciones del sistema.</p>
+            </div>
+
+            <div class="component-panel">
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary">
+                        Registrar rescate
+                    </button>
+
+                    <button type="button" class="btn btn-secondary">
+                        Consultar casos
+                    </button>
+
+                    <button type="button" class="btn btn-danger">
+                        Eliminar registro
+                    </button>
+                </div>
+
+                <p class="helper-text">
+                    Pasa el cursor sobre los botones o utiliza la tecla Tab
+                    para comprobar sus estados de interacción.
+                </p>
+            </div>
+        </section>
+
+        <section id="formularios" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">03 · Entrada de información</span>
+                <h2>Campos de formulario</h2>
+                <p>Elementos para registrar información de los animales.</p>
+            </div>
+
+            <div class="component-panel">
+                <form class="demo-form" action="#" method="get">
+                    <div class="form-group">
+                        <label for="nombre">Nombre provisional del animal</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Ej. Firulais"
+                            autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Categoría del animal</label>
+                        <select id="categoria" name="categoria">
+                            <option value="">Seleccionar categoría</option>
+                            <option value="perro">Perro</option>
+                            <option value="gato">Gato</option>
+                            <option value="fauna">Fauna silvestre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción del rescate</label>
+                        <textarea
+                            id="descripcion"
+                            name="descripcion"
+                            rows="4"
+                            placeholder="Describe las condiciones del animal..."></textarea>
+                    </div>
+
+                    <button type="button" class="btn btn-primary">
+                    Vista previa del formulario
+                    </button>
+                    
+                </form>
+                <p class="helper-text">
+                    Formulario demostrativo: no almacena ni envía información.
+                </p>
+            </div>
+        </section>
+
+        <section id="tarjetas" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">04 · Información</span>
+                <h2>Tarjetas de animales</h2>
+                <p>Diseño de tarjetas para representar casos de rescate.</p>
+            </div>
+
+            <div class="card-grid">
+                <article class="animal-card">
+                    <img
+                        src="../assets/img/perro.png"
+                        alt="Imagen ilustrativa de un perro rescatado"
+                        class="animal-image">
+
+                    <div class="animal-content">
+                        <span class="badge badge-high">Urgencia alta</span>
+                        <h3>Perro rescatado</h3>
+                        <p>
+                            Animal encontrado en situación de vulnerabilidad.
+                            Requiere valoración veterinaria.
+                        </p>
+                        <div class="card-details">
+                            <span>Especie: Perro</span>
+                            <span>Estado: En atención</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-small">
+                            Ver detalles
+                        </button>
+                    </div>
+                </article>
+
+                <article class="animal-card">
+                    <img
+                        src="../assets/img/gato.png"
+                        alt="Imagen ilustrativa de un gato rescatado"
+                        class="animal-image">
+
+                    <div class="animal-content">
+                        <span class="badge badge-medium">Urgencia media</span>
+                        <h3>Gato rescatado</h3>
+                        <p>
+                            Animal encontrado en la vía pública.
+                            Se encuentra bajo observación.
+                        </p>
+                        <div class="card-details">
+                            <span>Especie: Gato</span>
+                            <span>Estado: En observación</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-small">
+                            Ver detalles
+                        </button>
+                    </div>
+                </article>
+
+                <article class="animal-card">
+                    <img
+                        src="../assets/img/fauna-silvestre.png"
+                        alt="Imagen ilustrativa de fauna silvestre"
+                        class="animal-image">
+
+                    <div class="animal-content">
+                        <span class="badge badge-low">Urgencia baja</span>
+                        <h3>Fauna silvestre</h3>
+                        <p>
+                            Ejemplar recibido para evaluación y atención
+                            especializada.
+                        </p>
+                        <div class="card-details">
+                            <span>Especie: Silvestre</span>
+                            <span>Estado: Registrado</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-small">
+                            Ver detalles
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="alertas" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">05 · Estados del sistema</span>
+                <h2>Alertas y etiquetas</h2>
+                <p>Indicadores visuales de urgencia y estado de los casos.</p>
+            </div>
+
+            <div class="component-panel">
+                <h3>Etiquetas de urgencia</h3>
+                <div class="badge-group">
+                    <span class="badge badge-high">Alta</span>
+                    <span class="badge badge-medium">Media</span>
+                    <span class="badge badge-low">Baja</span>
+                </div>
+
+                <h3 class="subheading">Estados de los casos</h3>
+                <div class="badge-group">
+                    <span class="badge badge-success">Atendido</span>
+                    <span class="badge badge-warning">Pendiente</span>
+                    <span class="badge badge-info">En proceso</span>
+                </div>
+            </div>
+
+            <div class="alert alert-success" role="status">
+                <strong>Éxito:</strong> El caso fue registrado correctamente.
+            </div>
+
+            <div class="alert alert-warning" role="status">
+                <strong>Advertencia:</strong> El caso necesita revisión.
+            </div>
+
+            <div class="alert alert-danger" role="alert">
+                <strong>Error:</strong> No se pudo completar la operación.
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                Sistema de Gestión de Casos de Rescate Animal
+                · UI Kit · Unidad de Diseño Web
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
