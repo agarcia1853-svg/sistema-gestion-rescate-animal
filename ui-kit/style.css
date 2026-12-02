@@ -1,0 +1,605 @@
+/* UI KIT - SISTEMA DE RESCATE ANIMAL
+   Hoja de estilos CSS3 */
+
+/* 1. VARIABLES DE DISEÑO */
+:root {
+    /* Paleta corporativa */
+    --color-primary: #176B87;
+    --color-primary-dark: #10546B;
+    --color-secondary: #E7EEF3;
+
+    --color-success: #27834A;
+    --color-danger: #B83232;
+    --color-warning: #D99A25;
+    --color-info: #2876A5;
+
+    /* Colores generales */
+    --color-background: #F4F7FA;
+    --color-surface: #FFFFFF;
+    --color-text: #263746;
+    --color-muted: #647586;
+    --color-border: #D5E0E7;
+
+    /* Urgencias */
+    --color-high-bg: #FCE5E5;
+    --color-high-text: #A12626;
+
+    --color-medium-bg: #FFF0D5;
+    --color-medium-text: #885500;
+
+    --color-low-bg: #DFF3E7;
+    --color-low-text: #216B3B;
+
+    /* Tipografía */
+    --font-main: Arial, Helvetica, sans-serif;
+
+    /* Espaciados */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+
+    /* Bordes y sombras */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --shadow-card: 0 5px 18px rgba(25, 55, 75, 0.10);
+    --shadow-focus: 0 0 0 3px rgba(23, 107, 135, 0.20);
+
+    --transition: 0.25s ease;
+}
+
+/* 2. REGLAS GENERALES Y MODELO DE CAJAS */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    width: min(1120px, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+/* 3. ENCABEZADO Y NAVEGACIÓN */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.header-content {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    transition: color var(--transition);
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    color: var(--color-primary);
+}
+
+/* 4. PRESENTACIÓN PRINCIPAL */
+.hero {
+    margin-top: var(--space-xl);
+    padding: clamp(2rem, 6vw, 4.5rem);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #E7F2F6, #FFFFFF);
+    border: 1px solid var(--color-border);
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 0 0 1rem;
+    max-width: 750px;
+    color: #183B56;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 0 0 1.5rem;
+    color: var(--color-muted);
+}
+
+/* 5. SECCIONES */
+.section {
+    padding-block: var(--space-xl);
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    margin-bottom: var(--space-lg);
+}
+
+.section-heading h2 {
+    margin: 0 0 0.5rem;
+    color: #183B56;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.component-panel {
+    padding: clamp(1rem, 3vw, 2rem);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.component-panel h3 {
+    margin-top: 0;
+}
+
+/* 6. PALETA DE COLORES */
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: var(--space-md);
+}
+
+.color-item {
+    padding: 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.color-swatch {
+    height: 90px;
+    border-radius: var(--radius-sm);
+}
+
+.color-item h3 {
+    margin: 0.8rem 0 0.2rem;
+    font-size: 0.95rem;
+}
+
+.color-item code {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+.swatch-primary {
+    background-color: var(--color-primary);
+}
+
+.swatch-secondary {
+    background-color: var(--color-secondary);
+}
+
+.swatch-success {
+    background-color: var(--color-success);
+}
+
+.swatch-danger {
+    background-color: var(--color-danger);
+}
+
+.swatch-warning {
+    background-color: var(--color-warning);
+}
+
+/* 7. BOTONES REUTILIZABLES */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.7rem 1.3rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+    color: var(--color-primary);
+    background-color: var(--color-secondary);
+    border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+    background-color: #D7E5EC;
+}
+
+.btn-danger {
+    color: #FFFFFF;
+    background-color: var(--color-danger);
+}
+
+.btn-danger:hover {
+    background-color: #922727;
+}
+
+.btn-small {
+    min-height: 38px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.helper-text {
+    margin-bottom: 0;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+}
+
+/* 8. FORMULARIOS */
+.demo-form {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 650px;
+}
+
+.form-group {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.form-group label {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.form-group :is(input, select, textarea) {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.75rem 0.9rem;
+    color: var(--color-text);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group :is(input, select, textarea):focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-focus);
+}
+
+.form-group input:not(:placeholder-shown) {
+    background-color: #FCFEFF;
+}
+
+/* 9. TARJETAS DE ANIMALES */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-md);
+}
+
+.animal-card {
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.animal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(25, 55, 75, 0.16);
+}
+
+.animal-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background-color: var(--color-secondary);
+}
+
+.animal-content {
+    display: grid;
+    justify-items: start;
+    gap: 0.7rem;
+    padding: 1.2rem;
+}
+
+.animal-content h3 {
+    margin: 0;
+    color: #183B56;
+}
+
+.animal-content p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+}
+
+.card-details {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+/* 10. BADGES Y ETIQUETAS */
+.badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.badge-high {
+    color: var(--color-high-text);
+    background-color: var(--color-high-bg);
+}
+
+.badge-medium {
+    color: var(--color-medium-text);
+    background-color: var(--color-medium-bg);
+}
+
+.badge-low {
+    color: var(--color-low-text);
+    background-color: var(--color-low-bg);
+}
+
+.badge-success {
+    color: #216B3B;
+    background-color: #DFF3E7;
+}
+
+.badge-warning {
+    color: #885500;
+    background-color: #FFF0D5;
+}
+
+.badge-info {
+    color: #185A80;
+    background-color: #DCEFFA;
+}
+
+.subheading {
+    margin-top: 1.8rem;
+}
+
+/* 11. ALERTAS */
+.alert {
+    margin-top: var(--space-sm);
+    padding: 1rem 1.2rem;
+    border-left: 5px solid;
+    border-radius: var(--radius-sm);
+}
+
+.alert-success {
+    color: #216B3B;
+    background-color: #E5F5EA;
+    border-color: var(--color-success);
+}
+
+.alert-warning {
+    color: #885500;
+    background-color: #FFF4DE;
+    border-color: var(--color-warning);
+}
+
+.alert-danger {
+    color: #922727;
+    background-color: #FCEAEA;
+    border-color: var(--color-danger);
+}
+
+/* 12. ACCESIBILIDAD: FOCO DEL TECLADO */
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* No ocultar el foco visible del teclado. */
+
+/* 13. PIE DE PÁGINA */
+.site-footer {
+    margin-top: var(--space-xl);
+    padding: 1.5rem 0;
+    color: #FFFFFF;
+    background-color: #183B56;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+
+/* 14. DISEÑO RESPONSIVE */
+@media (max-width: 760px) {
+    .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-block: 1rem;
+    }
+
+    .main-nav {
+        gap: 0.7rem 1rem;
+    }
+
+    .hero {
+        margin-top: 1.5rem;
+    }
+
+    .button-group {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: min(100% - 1.2rem, 1120px);
+    }
+
+    .section {
+        padding-block: 2rem;
+    }
+
+    .main-nav {
+        gap: 0.5rem 0.8rem;
+    }
+
+    .main-nav a {
+        font-size: 0.82rem;
+    }
+
+    .color-grid,
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Respetar la preferencia de movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
