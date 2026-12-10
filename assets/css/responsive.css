@@ -1,0 +1,446 @@
+
+/* ACTIVIDAD 6
+   DISEÑO ADAPTABLE - RESPONSIVE WEB DESIGN
+   Sistema de Gestión de Casos de Rescate Animal */
+
+/* 1. CONTENEDOR GENERAL*/
+main.container {
+    width: min(100% - 2rem, 1200px);
+    margin-inline: auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 2. ENCABEZADO Y NAVEGACIÓN */
+/* Distribución del encabezado en escritorio */
+header.site-header .header-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Identidad del refugio */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+/* Menú principal */
+.main-nav {
+    display: block;
+    margin-left: auto;
+}
+
+/* Lista horizontal sin viñetas */
+.main-nav ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Elementos del menú */
+.main-nav li {
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Enlaces del menú */
+.main-nav a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* Página activa */
+.main-nav a[aria-current="page"] {
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+/* 3. DASHBOARD - RESUMEN DEL REFUGIO */
+/* Escritorio: cuatro columnas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* Tarjetas estadísticas */
+.stat-card {
+    min-width: 0;
+}
+
+.stat-card h3 {
+    margin-top: 0;
+}
+
+/* Valores numéricos */
+.stat-number {
+    display: block;
+    color: var(--color-primary);
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+/* Lista de etapas de atención */
+.process-list {
+    display: grid;
+    gap: 0.8rem;
+}
+
+/* 4. BOTONES Y ACCIONES */
+.button-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* 5. FORMULARIOS */
+/* Formulario de rescate */
+.rescue-form {
+    width: 100%;
+    max-width: none;
+}
+
+/* Agrupación de campos */
+.form-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+/* Títulos de los grupos */
+.form-fieldset legend {
+    padding: 0 0.5rem;
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+/* Distribución de campos */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+/* Opciones de urgencia */
+.radio-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Evita que los botones de selección ocupen todo el ancho */
+.radio-option input {
+    width: auto;
+    min-height: auto;
+}
+
+/*  6. TABLA DE CASOS DE RESCATE */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Tabla */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Celdas */
+.data-table th,
+.data-table td {
+    padding: 0.85rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Encabezados */
+.data-table th {
+    background: var(--color-secondary);
+    color: #183B56;
+}
+
+/* Filas alternas */
+.data-table tbody tr:nth-child(even) {
+    background: #F8FAFC;
+}
+
+/*  7. TABLETAS
+   Pantallas de hasta 900 px*/
+@media (max-width: 900px) {
+
+    /* Resumen en dos columnas */
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* 8. DISPOSITIVOS MÓVILES
+   Pantallas inferiores a 768 px */
+@media (max-width: 767px) {
+
+    /* Encabezado vertical */
+    header.site-header .header-content {
+        flex-direction: column;
+        align-items: stretch;
+        padding-block: 1rem;
+    }
+
+    /* Marca del refugio */
+    .brand {
+        justify-content: center;
+    }
+
+    /* Navegación vertical en móviles */
+    .main-nav {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .main-nav li {
+        display: block;
+        width: 100%;
+    }
+
+    .main-nav a {
+        display: block;
+        width: 100%;
+        padding: 0.5rem 0;
+    }
+
+    /* Dashboard en una columna */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Formularios en una columna */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-fieldset {
+        min-width: 0;
+    }
+
+    /* Opciones de urgencia */
+    .radio-list {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Botones apilados */
+    .button-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .button-group .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Tabla adaptable */
+    .table-container {
+        overflow-x: visible;
+    }
+
+    .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .data-table td {
+        display: block;
+        width: 100%;
+    }
+
+    /* Ocultar visualmente encabezado de tabla, manteniéndolo disponible para lectores de pantalla */
+    .data-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    /* Cada fila se presenta como una tarjeta */
+    .data-table tr {
+        margin-bottom: 1rem;
+        padding: 0.5rem 0.85rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-card);
+    }
+
+    /* Datos de cada registro */
+    .data-table td {
+        display: grid;
+        grid-template-columns: 38% minmax(0, 1fr);
+        gap: 0.75rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* Etiquetas de las columnas */
+    .data-table td::before {
+        content: attr(data-label);
+        color: var(--color-muted);
+        font-weight: 800;
+    }
+
+}
+
+/* 9. MÓVILES PEQUEÑOS
+   Pantallas de hasta 480 px */
+@media (max-width: 480px) {
+
+    /* Tarjetas estadísticas */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Espaciado de formularios */
+    .form-fieldset {
+        padding: 1rem;
+    }
+
+    /* Datos de tabla apilados */
+    .data-table td {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    /* Tamaño de los números */
+    .stat-number {
+        font-size: 2rem;
+    }
+}
+
+/* CORRECCIÓN DEFINITIVA DE NAVEGACIÓN */
+/* Escritorio y pantallas mayores a 767 px */
+@media (min-width: 768px) {
+
+    header.site-header .header-content {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header.site-header .main-nav {
+        display: block;
+        width: auto;
+        margin-left: auto;
+    }
+
+    header.site-header .main-nav ul {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    header.site-header .main-nav li {
+        display: block;
+        list-style: none !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    header.site-header .main-nav a {
+        display: inline-block;
+        text-decoration: none;
+    }
+}
+
+/* Móviles: menú vertical */
+@media (max-width: 767px) {
+
+    header.site-header .header-content {
+        flex-direction: column !important;
+        align-items: stretch;
+    }
+
+    header.site-header .main-nav ul {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch;
+
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    header.site-header .main-nav li {
+        list-style: none !important;
+    }
+}
+
+/* Separación entre los grupos del formulario */
+.rescue-form {
+    display: grid;
+    gap: var(--space-md);
+}
+
+/* La descripción ocupa todo el ancho del formulario */
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+/* Mejor presentación de los encabezados de las tablas */
+.data-table caption {
+    padding: 0.8rem;
+    color: var(--color-muted);
+    font-weight: 600;
+    text-align: left;
+}
+
+/* Evitar que los textos largos desborden las tarjetas */
+.data-table td {
+    overflow-wrap: anywhere;
+}
