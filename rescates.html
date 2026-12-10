@@ -1,37 +1,55 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta los casos de animales rescatados y su estado de atención.">
     <title>Casos de Rescate - Refugio Animal</title>
+
+    <link rel="stylesheet" href="ui-kit/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Sistema de Gestión de Casos de Rescate Animal</h1>
-        <p>Refugio Animal - Protección, atención y nuevas oportunidades</p>
+    <!-- Encabezado principal -->
+    <header class="site-header">
+        <div class="container header-content">
 
-        <img
-            src="assets/img/huella.png"
-            alt="Ilustración de una huella animal"
-            width="100"
-        >
+            <a href="index.html" class="brand">
+                <img
+                    src="assets/img/logo-refugio.png"
+                    alt="Logo del Refugio Animal"
+                    class="brand-logo"
+                >
+                <span>Refugio Animal</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="reportar.html">Reportar rescate</a></li>
+                    <li>
+                        <a href="rescates.html" aria-current="page">
+                            Casos de rescate
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Reportar rescate</a></li>
-            <li><a href="rescates.html" aria-current="page">Casos de rescate</a></li>
-        </ul>
-    </nav>
+    <main class="container">
 
-    <main>
+        <!-- Presentación -->
+        <section class="hero">
 
-        <section>
-            <h2>Listado de animales rescatados</h2>
+            <span class="eyebrow">Seguimiento de casos</span>
+
+            <h1>Listado de animales rescatados</h1>
 
             <p>
                 En esta sección se presentan los casos registrados
@@ -39,147 +57,227 @@
                 registro permite consultar la información básica
                 y el estado actual de atención.
             </p>
+
+            <div class="button-group">
+                <a href="reportar.html" class="btn btn-primary">
+                    Registrar nuevo rescate
+                </a>
+            </div>
+
         </section>
 
-        <section>
-            <h2>Registro de casos</h2>
+        <!-- Tabla de casos -->
+        <section class="section">
 
-            <article>
+            <div class="section-heading">
+                <h2>Registro de casos</h2>
+                <p>
+                    Consulta los animales registrados, su nivel de urgencia
+                    y el responsable asignado.
+                </p>
+            </div>
+
+            <article class="component-panel">
+
                 <h3>Casos registrados en el refugio</h3>
 
-                <table>
+                <div class="table-container">
 
-                    <caption>Listado de casos de rescate animal</caption>
+                    <table class="data-table">
 
-                    <thead>
-                        <tr>
-                            <th scope="col">Código</th>
-                            <th scope="col">Nombre provisional</th>
-                            <th scope="col">Especie</th>
-                            <th scope="col">Urgencia</th>
-                            <th scope="col">Responsable</th>
-                            <th scope="col">Estado</th>
-                        </tr>
-                    </thead>
+                        <caption>Listado de casos de rescate animal</caption>
 
-                    <tbody>
-                        <tr>
-                            <td>RES-001</td>
-                            <td>Max</td>
-                            <td>Perro</td>
-                            <td>Alta</td>
-                            <td>Dra. Andrea López</td>
-                            <td>En tratamiento</td>
-                        </tr>
+                        <thead>
+                            <tr>
+                                <th scope="col">Código</th>
+                                <th scope="col">Nombre provisional</th>
+                                <th scope="col">Especie</th>
+                                <th scope="col">Urgencia</th>
+                                <th scope="col">Responsable</th>
+                                <th scope="col">Estado</th>
+                            </tr>
+                        </thead>
 
-                        <tr>
-                            <td>RES-002</td>
-                            <td>Luna</td>
-                            <td>Gato</td>
-                            <td>Media</td>
-                            <td>Voluntario Carlos Ruiz</td>
-                            <td>En evaluación</td>
-                        </tr>
+                        <tbody>
 
-                        <tr>
-                            <td>RES-003</td>
-                            <td>Zarigüeya</td>
-                            <td>Fauna silvestre</td>
-                            <td>Alta</td>
-                            <td>Dr. Miguel Torres</td>
-                            <td>Rescatado</td>
-                        </tr>
+                            <tr>
+                                <td data-label="Código">RES-001</td>
+                                <td data-label="Nombre provisional">Max</td>
+                                <td data-label="Especie">Perro</td>
+                                <td data-label="Urgencia">
+                                    <span class="badge badge-high">Alta</span>
+                                </td>
+                                <td data-label="Responsable">Dra. Andrea López</td>
+                                <td data-label="Estado">
+                                    <span class="badge badge-info">En tratamiento</span>
+                                </td>
+                            </tr>
 
-                        <tr>
-                            <td>RES-004</td>
-                            <td>Rocky</td>
-                            <td>Perro</td>
-                            <td>Baja</td>
-                            <td>Voluntaria Elena Mora</td>
-                            <td>En adopción</td>
-                        </tr>
+                            <tr>
+                                <td data-label="Código">RES-002</td>
+                                <td data-label="Nombre provisional">Luna</td>
+                                <td data-label="Especie">Gato</td>
+                                <td data-label="Urgencia">
+                                    <span class="badge badge-medium">Media</span>
+                                </td>
+                                <td data-label="Responsable">Voluntario Carlos Ruiz</td>
+                                <td data-label="Estado">
+                                    <span class="badge badge-warning">En evaluación</span>
+                                </td>
+                            </tr>
 
-                        <tr>
-                            <td>RES-005</td>
-                            <td>Michi</td>
-                            <td>Gato</td>
-                            <td>Media</td>
-                            <td>Dra. Andrea López</td>
-                            <td>En tratamiento</td>
-                        </tr>
-                    </tbody>
+                            <tr>
+                                <td data-label="Código">RES-003</td>
+                                <td data-label="Nombre provisional">Zarigüeya</td>
+                                <td data-label="Especie">Fauna silvestre</td>
+                                <td data-label="Urgencia">
+                                    <span class="badge badge-high">Alta</span>
+                                </td>
+                                <td data-label="Responsable">Dr. Miguel Torres</td>
+                                <td data-label="Estado">
+                                    <span class="badge badge-success">Rescatado</span>
+                                </td>
+                            </tr>
 
-                </table>
+                            <tr>
+                                <td data-label="Código">RES-004</td>
+                                <td data-label="Nombre provisional">Rocky</td>
+                                <td data-label="Especie">Perro</td>
+                                <td data-label="Urgencia">
+                                    <span class="badge badge-low">Baja</span>
+                                </td>
+                                <td data-label="Responsable">Voluntaria Elena Mora</td>
+                                <td data-label="Estado">
+                                    <span class="badge badge-low">En adopción</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td data-label="Código">RES-005</td>
+                                <td data-label="Nombre provisional">Michi</td>
+                                <td data-label="Especie">Gato</td>
+                                <td data-label="Urgencia">
+                                    <span class="badge badge-medium">Media</span>
+                                </td>
+                                <td data-label="Responsable">Dra. Andrea López</td>
+                                <td data-label="Estado">
+                                    <span class="badge badge-info">En tratamiento</span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
             </article>
+
         </section>
 
-        <section>
-            <h2>Estados de atención de los animales</h2>
+        <!-- Estados de atención -->
+        <section class="section">
 
-            <article>
-                <h3>Rescatado</h3>
+            <div class="section-heading">
+                <h2>Estados de atención de los animales</h2>
                 <p>
-                    El animal ha sido localizado y trasladado
-                    para recibir atención.
+                    El estado permite identificar la etapa en la que
+                    se encuentra cada caso dentro del refugio.
                 </p>
-            </article>
+            </div>
 
-            <article>
-                <h3>En evaluación</h3>
-                <p>
-                    El animal está siendo examinado para determinar
-                    sus necesidades médicas y de cuidado.
-                </p>
-            </article>
+            <div class="card-grid">
 
-            <article>
-                <h3>En tratamiento</h3>
-                <p>
-                    El animal recibe atención veterinaria
-                    y seguimiento de su recuperación.
-                </p>
-            </article>
+                <article class="component-panel">
+                    <span class="badge badge-success">Rescatado</span>
+                    <h3>Animal rescatado</h3>
+                    <p>
+                        El animal ha sido localizado y trasladado
+                        para recibir atención.
+                    </p>
+                </article>
 
-            <article>
-                <h3>En adopción</h3>
-                <p>
-                    El animal se encuentra disponible para
-                    encontrar un hogar responsable.
-                </p>
-            </article>
+                <article class="component-panel">
+                    <span class="badge badge-warning">En evaluación</span>
+                    <h3>Evaluación inicial</h3>
+                    <p>
+                        El animal está siendo examinado para determinar
+                        sus necesidades médicas y de cuidado.
+                    </p>
+                </article>
+
+                <article class="component-panel">
+                    <span class="badge badge-info">En tratamiento</span>
+                    <h3>Atención veterinaria</h3>
+                    <p>
+                        El animal recibe atención veterinaria
+                        y seguimiento de su recuperación.
+                    </p>
+                </article>
+
+                <article class="component-panel">
+                    <span class="badge badge-low">En adopción</span>
+                    <h3>Adopción responsable</h3>
+                    <p>
+                        El animal se encuentra disponible para
+                        encontrar un hogar responsable.
+                    </p>
+                </article>
+
+            </div>
+
         </section>
 
-        <section>
-            <h2>Registrar un nuevo caso</h2>
+        <!-- Acceso al formulario -->
+       <div class="section">
 
-            <p>
-                Si deseas informar sobre un animal que necesita ayuda,
-                puedes ingresar sus datos mediante el formulario
-                de registro.
-            </p>
+            <article class="component-panel">
 
-            <p>
-                <a href="reportar.html">Ir al formulario de rescate</a>
-            </p>
-        </section>
+                <div class="section-heading">
+                    <h2>¿Conoces un animal que necesita ayuda?</h2>
+                    <p>
+                        Puedes informar sobre un nuevo caso mediante
+                        el formulario de registro del refugio.
+                    </p>
+                </div>
 
-        <section>
-            <h2>Nota sobre los registros</h2>
+                <a href="reportar.html" class="btn btn-primary">
+                    Ir al formulario de rescated
+                </a>
 
-            <p>
-                Los casos presentados en esta tabla son ejemplos
-                demostrativos para el prototipo. No representan
-                registros reales ni se actualizan automáticamente
-                al completar el formulario.
-            </p>
+            </article>
+
+        </div>
+
+        <!-- Nota informativa -->
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>Nota sobre los registros</h2>
+            </div>
+
+            <div class="alert alert-warning">
+                <p>
+                    Los casos presentados en esta tabla son ejemplos
+                    demostrativos para el prototipo. No representan
+                    registros reales ni se actualizan automáticamente
+                    al completar el formulario.
+                </p>
+            </div>
+
         </section>
 
     </main>
 
-    <footer>
-        <p>Contacto: contacto@refugioanimal.com</p>
-        <p>&copy; 2026 Sistema de Gestión de Casos de Rescate Animal.</p>
-        <p>Todos los derechos reservados.</p>
+    <!-- Pie de página -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>Contacto: contacto@refugioanimal.com</p>
+            <p>
+                &copy; 2026 Sistema de Gestión de Casos de Rescate Animal.
+            </p>
+            <p>Todos los derechos reservados.</p>
+        </div>
     </footer>
 
 </body>
