@@ -1,229 +1,344 @@
 # Sistema de Gestión de Casos de Rescate Animal
 
-## Descripción
+## 1. Descripción del proyecto
 
-Proyecto académico orientado al diseño y desarrollo de un sistema para gestionar casos de animales rescatados, organizar su atención y facilitar el seguimiento de los casos registrados.
+El Sistema de Gestión de Casos de Rescate Animal es un proyecto académico orientado al diseño y desarrollo de una aplicación que permita registrar, consultar, actualizar y administrar información relacionada con animales rescatados.
 
-## Unidad 1
+El proyecto se desarrolla progresivamente mediante tecnologías web, aplicando principios de organización de código, diseño de interfaces, desarrollo de servicios backend y gestión de bases de datos.
 
-Diseño y arquitectura del sistema, documentación y diagramas del proyecto.
+## 2. Estructura del proyecto
 
-## Unidad 2
+El repositorio está organizado de la siguiente manera:
 
-Construcción del prototipo estructural mediante HTML5.
+```text
+Sistema-Rescate-Animal/
+│
+├── frontend/
+│   ├── index.html
+│   ├── reportar.html
+│   ├── rescates.html
+│   ├── ui-kit/
+│   │   ├── index.html
+│   │   └── style.css
+│   └── assets/
+│       ├── css/
+│       │   └── responsive.css
+│       └── img/
+│
+├── backend/
+│   ├── config/
+│   │   └── database.js
+│   ├── controllers/
+│   │   └── rescateController.js
+│   ├── models/
+│   │   └── Rescate.js
+│   ├── routes/
+│   │   └── rescateRoutes.js
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── package.json
+│   ├── package-lock.json
+│   └── server.js
+│
+├── db/
+│   └── README.md
+│
+├── capturas/
+│   ├── Servidor_backend.png
+│   ├── conexion-atlas.png
+│   ├── crear-rescate.png
+│   ├── consultar-rescates.png
+│   ├── eliminar-rescate.png
+│   └── Captura de pantalla 2026-12-24 103008.png
+│
+├── .gitignore
+└── README.md
+```
 
-### Páginas del prototipo
+## 3. Tecnologías utilizadas
+
+### Frontend
+
+- HTML5: estructura semántica de las páginas.
+- CSS3: diseño visual y presentación de los componentes.
+- CSS Responsive: adaptación de la interfaz a diferentes tamaños de pantalla.
+
+### Backend
+
+- Node.js: entorno de ejecución de JavaScript.
+- Express.js: framework para desarrollar la API REST.
+- Mongoose: modelado y gestión de documentos de MongoDB.
+- CORS: permite gestionar las solicitudes entre diferentes orígenes.
+- dotenv: administración de variables de entorno.
+- Nodemon: reinicio automático del servidor durante el desarrollo.
+
+### Base de datos
+
+- MongoDB Atlas: servicio de base de datos NoSQL en la nube.
+
+### Herramientas de desarrollo
+
+- Visual Studio Code.
+- Git y GitHub.
+- Postman.
+- Live Server.
+
+## 4. Desarrollo del proyecto
+
+### Unidad 1. Diseño y arquitectura
+
+Se establecieron las bases del Sistema de Gestión de Casos de Rescate Animal mediante el diseño de su estructura, organización y documentación inicial.
+
+### Unidad 2. Maquetación HTML5
+
+Se desarrolló el prototipo estructural utilizando HTML5 semántico.
+
+Las páginas principales son:
 
 - `index.html`: panel principal del sistema.
-- `reportar.html`: formulario para registrar animales rescatados.
-- `rescates.html`: listado de casos registrados.
+- `reportar.html`: formulario visual para registrar animales rescatados.
+- `rescates.html`: listado visual de casos registrados.
 
-## Tecnologías
+Los recursos gráficos se encuentran en `frontend/assets/img/`.
 
-- HTML5
-- CSS3
-- Git
-- GitHub
-- Visual Studio Code
+### Biblioteca de componentes UI Kit
 
-## Ramas de trabajo
+Se desarrolló una biblioteca de componentes reutilizables mediante HTML5 y CSS3 puro, ubicada en `frontend/ui-kit/`.
 
-- `main`: versión principal.
-- `develop`: integración de avances.
-- `feature/maquetacion-html`: desarrollo de la maquetación HTML5.
-- `feature/ui-kit`: desarrollo de la biblioteca de componentes UI Kit.
+La biblioteca incluye:
 
-## Maquetación HTML - Unidad 1
+- Botones principales, secundarios y de acciones destructivas.
+- Campos de formulario.
+- Tarjetas de animales.
+- Etiquetas de urgencia y estado.
+- Alertas informativas.
+- Variables CSS para mantener una identidad visual uniforme.
 
-Se implementó la estructura inicial del sistema utilizando HTML5 semántico.
+La hoja de estilos principal es `frontend/ui-kit/style.css`.
 
-### Páginas desarrolladas
+Para visualizar el prototipo y la biblioteca de componentes se puede utilizar la extensión Live Server de Visual Studio Code.
 
-- `index.html`: página principal del sistema.
-- `reportar.html`: formulario para registrar nuevos casos de rescate.
-- `rescates.html`: listado de casos de rescate registrados.
+**Nota:** el frontend corresponde al prototipo de interfaz desarrollado en las actividades anteriores. La implementación del backend se documenta como una etapa independiente del proyecto.
 
-### Recursos gráficos
+### Unidad 3. Desarrollo del backend y API REST
 
-Las imágenes utilizadas en el proyecto se encuentran organizadas en la carpeta `assets/img/`.
+Se implementó una API REST utilizando Node.js y Express para administrar los casos de rescate animal.
 
-### Rama de desarrollo
+El backend está organizado mediante controladores, modelos, rutas y configuración de conexión a la base de datos.
 
-Los cambios correspondientes a la maquetación HTML se gestionaron mediante la rama `feature/maquetacion-html`.
+Las funcionalidades implementadas permiten:
 
----
+- Registrar nuevos casos de rescate.
+- Consultar todos los registros.
+- Consultar un registro específico mediante su identificador.
+- Actualizar la información de un caso.
+- Eliminar registros existentes.
 
-## Biblioteca de componentes UI Kit
+### Modelo de datos
 
-La carpeta `ui-kit/` contiene una página demostrativa de componentes reutilizables desarrollados con HTML5 y CSS3 puro. Su finalidad es mantener una identidad visual uniforme en las diferentes páginas del Sistema de Gestión de Casos de Rescate Animal.
+Cada rescate contiene los siguientes campos:
 
-### Archivos principales
+| Campo | Descripción |
+|---|---|
+| titulo | Nombre o título del caso. |
+| descripcion | Descripción de la situación del animal. |
+| categoria | Perro, Gato o Silvestre. |
+| urgencia | Alta, Media o Baja. |
+| estado | Rescatado, En Tratamiento, En Adopción o Adoptado. |
+| fecha | Fecha de registro. |
+| ubicacion | Lugar donde ocurrió el rescate. |
 
-- `ui-kit/index.html`: página de demostración de los componentes.
-- `ui-kit/style.css`: hoja de estilos con variables, reglas de presentación, estados de interacción y diseño adaptable.
-- `assets/img/`: imágenes compartidas por el proyecto y utilizadas en las tarjetas demostrativas.
+Mongoose administra también el identificador único del documento y las marcas de tiempo de creación y actualización.
 
-### Cómo visualizar el UI Kit
+## 5. Base de datos MongoDB Atlas
 
-1. Clona o descarga el repositorio.
-2. Abre la carpeta del proyecto en Visual Studio Code.
-3. Abre `ui-kit/index.html`.
-4. Ejecuta el archivo con la extensión **Live Server** o ábrelo directamente en un navegador.
-5. Comprueba las secciones de colores, botones, formularios, tarjetas y alertas.
+El proyecto utiliza MongoDB Atlas como servicio de almacenamiento en la nube.
 
-Es necesario conservar la estructura de carpetas para que las rutas relativas de la hoja de estilos y de las imágenes funcionen correctamente.
+Configuración:
 
-### Guía básica de uso de los componentes
+- Clúster: `ClusterRescateAnimal`.
+- Base de datos: `sistema_rescate_animal`.
+- Colección: `rescates`.
+- Plan: M0 gratuito.
 
-Los componentes se reutilizan mediante las clases CSS definidas en `ui-kit/style.css`. Para utilizarlos en otra página HTML del proyecto, se debe enlazar la hoja de estilos con la ruta correspondiente. Por ejemplo, desde una página ubicada en la raíz del proyecto:
+La conexión se realiza desde `backend/config/database.js` mediante la variable de entorno `MONGODB_URI`.
 
-```html
-<link rel="stylesheet" href="ui-kit/style.css">
+Las credenciales se mantienen en el archivo local `backend/.env`, el cual no se publica en GitHub. Para facilitar la configuración se incluye `backend/.env.example`.
+
+Para más información sobre la estructura y configuración de la base de datos, consultar `db/README.md`.
+
+## 6. Requisitos previos
+
+Para ejecutar el proyecto se necesita:
+
+- Node.js y npm instalados.
+- Una cuenta de MongoDB Atlas.
+- Un clúster de MongoDB Atlas configurado.
+- Un usuario de base de datos con permisos de lectura y escritura.
+- La dirección IP de conexión agregada a la lista de acceso de MongoDB Atlas.
+- Visual Studio Code.
+- Extensión Live Server para visualizar el frontend.
+
+## 7. Instalación y ejecución
+
+### 7.1 Clonar el repositorio
+
+```bash
+git clone https://github.com/agarcia1853-svg/sistema-gestion-rescate-animal.git
 ```
 
-Si la página está dentro de la carpeta `ui-kit/`, el enlace utilizado en la demostración es:
+Ingresar a la carpeta del proyecto:
 
-```html
-<link rel="stylesheet" href="style.css">
+```bash
+cd sistema-gestion-rescate-animal
 ```
 
-#### 1. Botones
+### 7.2 Configurar el backend
 
-Se pueden combinar la clase base `btn` con una clase de variante para representar diferentes acciones:
+Ingresar a la carpeta:
 
-```html
-<button type="button" class="btn btn-primary">Registrar rescate</button>
-<button type="button" class="btn btn-secondary">Consultar casos</button>
-<button type="button" class="btn btn-danger">Eliminar registro</button>
+```bash
+cd backend
 ```
 
-- `btn-primary`: acción principal.
-- `btn-secondary`: acción secundaria.
-- `btn-danger`: acción destructiva o que requiere precaución.
+Instalar las dependencias:
 
-Los estilos contemplan estados como `:hover`, `:focus` y `:active`.
-
-#### 2. Campos de formulario
-
-Los campos de texto, selección y descripción utilizan estilos comunes para mantener una presentación uniforme:
-
-```html
-<div class="form-group">
-    <label for="nombre-animal">Nombre del animal</label>
-    <input
-        type="text"
-        id="nombre-animal"
-        name="nombre-animal"
-        placeholder="Ej. Firulais">
-</div>
-
-<div class="form-group">
-    <label for="especie">Categoría del animal</label>
-    <select id="especie" name="especie">
-        <option value="">Seleccionar categoría</option>
-        <option value="perro">Perro</option>
-        <option value="gato">Gato</option>
-        <option value="fauna">Fauna silvestre</option>
-    </select>
-</div>
+```bash
+npm install
 ```
 
-La clase `form-group` organiza cada campo con su etiqueta. Los estilos de foco permiten identificar el control activo.
+Crear una copia del archivo de ejemplo `.env.example` y nombrarla `.env`.
 
-#### 3. Tarjetas de animales
+En Git Bash se puede ejecutar:
 
-La clase `animal-card` permite presentar información resumida de un caso de rescate. Se pueden adaptar el título, la descripción, la imagen y los datos del animal:
-
-```html
-<article class="animal-card">
-    <img
-        src="assets/img/perro.png"
-        alt="Perro rescatado"
-        class="animal-image">
-
-    <div class="animal-content">
-        <span class="badge badge-high">Urgencia alta</span>
-        <h3>Perro rescatado</h3>
-        <p>Animal encontrado en situación de vulnerabilidad.</p>
-
-        <div class="card-details">
-            <span>Especie: Perro</span>
-            <span>Estado: En atención</span>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-small">
-            Ver detalles
-        </button>
-    </div>
-</article>
+```bash
+cp .env.example .env
 ```
 
-La tarjeta utiliza las clases `animal-card`, `animal-image`, `animal-content` y `card-details` para organizar su contenido.
+Abrir el archivo `.env` y configurar los datos de conexión:
 
-#### 4. Etiquetas de urgencia y estado
-
-Las etiquetas permiten identificar visualmente la prioridad o situación de un caso:
-
-```html
-<span class="badge badge-high">Alta</span>
-<span class="badge badge-medium">Media</span>
-<span class="badge badge-low">Baja</span>
-
-<span class="badge badge-success">Atendido</span>
-<span class="badge badge-warning">Pendiente</span>
-<span class="badge badge-info">En proceso</span>
+```env
+PORT=3000
+MONGODB_URI=mongodb+srv://USUARIO:CONTRASENA@CLUSTER.mongodb.net/sistema_rescate_animal?retryWrites=true&w=majority
 ```
 
-- `badge-high`, `badge-medium` y `badge-low`: niveles de urgencia.
-- `badge-success`, `badge-warning` y `badge-info`: estados informativos del caso.
+Sustituir `USUARIO`, `CONTRASENA` y `CLUSTER` por los datos correspondientes de MongoDB Atlas.
 
-#### 5. Alertas
+No publicar las credenciales reales en GitHub.
 
-Las alertas comunican mensajes generales sobre el resultado o la situación de una operación:
+### 7.3 Iniciar el servidor
 
-```html
-<div class="alert alert-success" role="status">
-    El caso fue registrado correctamente.
-</div>
+Para ejecutar el servidor en modo desarrollo:
 
-<div class="alert alert-warning" role="status">
-    El caso necesita revisión.
-</div>
-
-<div class="alert alert-danger" role="alert">
-    No se pudo completar la operación.
-</div>
+```bash
+npm run dev
 ```
 
-- `alert-success`: mensaje de confirmación.
-- `alert-warning`: advertencia que requiere atención.
-- `alert-danger`: error o situación crítica.
+También se puede iniciar en modo normal:
 
-### Personalización de colores
+```bash
+npm start
+```
 
-La hoja `ui-kit/style.css` define variables CSS en `:root` para centralizar los colores de la interfaz. Se pueden consultar y modificar allí para mantener la coherencia visual:
+Cuando la conexión se establece correctamente, se muestran mensajes similares a los siguientes:
 
-```css
-:root {
-    --color-primary: #176B87;
-    --color-secondary: #E7EEF3;
-    --color-success: #27834A;
-    --color-danger: #B83232;
-    --color-warning: #D99A25;
+```text
+Conexión con MongoDB establecida correctamente
+Servidor ejecutándose en http://localhost:3000
+```
+
+### 7.4 Visualizar el frontend
+
+Abrir la carpeta principal del proyecto en Visual Studio Code.
+
+Dentro de `frontend/`, seleccionar `index.html` y ejecutarlo con Live Server.
+
+También se pueden visualizar las páginas `reportar.html`, `rescates.html` y la demostración del UI Kit.
+
+## 8. Endpoints de la API REST
+
+La API utiliza la dirección base:
+
+`http://localhost:3000`
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | `/` | Verificar el funcionamiento del servidor. |
+| GET | `/rescates` | Consultar todos los rescates. |
+| GET | `/rescates/:id` | Consultar un rescate por ID. |
+| POST | `/rescates` | Registrar un nuevo rescate. |
+| PUT | `/rescates/:id` | Actualizar un rescate. |
+| DELETE | `/rescates/:id` | Eliminar un rescate. |
+
+### Ejemplo de registro de un rescate
+
+Solicitud POST a:
+
+`http://localhost:3000/rescates`
+
+Cuerpo JSON:
+
+```json
+{
+  "titulo": "Rescate de perro en situación de abandono",
+  "descripcion": "Se encontró un perro en estado de abandono en la vía pública. Necesita atención veterinaria y alimentación.",
+  "categoria": "Perro",
+  "urgencia": "Alta",
+  "estado": "Rescatado",
+  "ubicacion": "Quevedo, Los Ríos"
 }
 ```
 
-Antes de cambiar una variable, se recomienda revisar sus usos en la hoja de estilos para conservar el contraste y la consistencia de los componentes.
+La API devuelve una respuesta de confirmación junto con los datos del rescate registrado y su identificador.
 
-### Recomendaciones de reutilización
+## 9. Evidencias de funcionamiento
 
-- Mantener los nombres de clases existentes para aprovechar los estilos definidos.
-- Combinar la clase base del componente con su variante, por ejemplo `btn btn-primary`.
-- Utilizar etiquetas `label` asociadas a los campos mediante `for` e `id`.
-- Incluir textos alternativos descriptivos en las imágenes mediante `alt`.
-- Conservar las rutas relativas de CSS e imágenes según la ubicación de cada archivo.
-- Verificar la presentación en diferentes tamaños de pantalla y comprobar la navegación con teclado.
+Las siguientes capturas muestran la ejecución del backend, la conexión con MongoDB Atlas y las pruebas realizadas con Postman.
 
-**Nota:** el UI Kit es una biblioteca demostrativa de presentación. Los botones y formularios incluidos en la página de muestra no implementan por sí mismos operaciones de registro, almacenamiento o envío de datos. Esas funciones requieren programación adicional.
+### 9.1 Ejecución del servidor backend
 
+![Servidor backend](docs/capturas/Servidor_backend.png)
 
+### 9.2 Conexión con MongoDB Atlas
+
+![Conexión con MongoDB Atlas](docs/capturas/conexion-atlas.png)
+
+### 9.3 Registro de un rescate - POST
+
+![Crear rescate](docs/capturas/crear-rescate.png)
+
+### 9.4 Consulta de rescates - GET
+
+![Consultar rescates](docs/capturas/consultar-rescates.png)
+
+### 9.5 Eliminación de un rescate - DELETE
+
+![Eliminar rescate](docs/capturas/eliminar-rescate.png)
+
+### 9.6 Evidencia adicional
+
+![Evidencia adicional](docs/capturas/Captura%20de%20pantalla%202026-12-24%20103008.png)
+
+## 10. Seguridad y buenas prácticas
+
+El proyecto utiliza variables de entorno para proteger las credenciales de conexión a MongoDB Atlas. El archivo `.env` se encuentra excluido del control de versiones mediante `.gitignore`.
+
+Asimismo, se separaron las responsabilidades del backend en modelos, controladores, rutas y configuración, facilitando el mantenimiento y la ampliación de la aplicación.
+
+## 11. Estado actual del proyecto
+
+El proyecto cuenta con un prototipo de interfaz web desarrollado con HTML5 y CSS3, una biblioteca de componentes UI Kit y un backend funcional con operaciones CRUD conectadas a MongoDB Atlas.
+
+Las pruebas realizadas con Postman permitieron verificar el registro, consulta, actualización y eliminación de casos de rescate, así como la persistencia de la información en la base de datos.
+
+La integración completa del frontend con la API y el despliegue de la aplicación podrán desarrollarse en las siguientes etapas del proyecto.
+
+## 12. Repositorio
+
+Repositorio GitHub:
+
+https://github.com/agarcia1853-svg/sistema-gestion-rescate-animal
+
+---
+
+Proyecto: Sistema de Gestión de Casos de Rescate Animal.
