@@ -11,6 +11,7 @@ El proyecto se desarrolla progresivamente mediante tecnologías web, aplicando p
 El repositorio está organizado de la siguiente manera:
 
 ```text
+
 Sistema-Rescate-Animal/
 │
 ├── frontend/
@@ -29,10 +30,15 @@ Sistema-Rescate-Animal/
 │   ├── config/
 │   │   └── database.js
 │   ├── controllers/
+│   │   ├── authController.js
 │   │   └── rescateController.js
+│   ├── middleware/
+│   │   └── authMiddleware.js
 │   ├── models/
-│   │   └── Rescate.js
+│   │   ├── Rescate.js
+│   │   └── Usuario.js
 │   ├── routes/
+│   │   ├── authRoutes.js
 │   │   └── rescateRoutes.js
 │   ├── .env.example
 │   ├── .gitignore
@@ -43,13 +49,9 @@ Sistema-Rescate-Animal/
 ├── db/
 │   └── README.md
 │
-├── capturas/
-│   ├── Servidor_backend.png
-│   ├── conexion-atlas.png
-│   ├── crear-rescate.png
-│   ├── consultar-rescates.png
-│   ├── eliminar-rescate.png
-│   └── Captura de pantalla 2026-12-24 103008.png
+├── docs/
+│   └── capturas/
+│       └── (evidencias del proyecto)
 │
 ├── .gitignore
 └── README.md
@@ -63,14 +65,17 @@ Sistema-Rescate-Animal/
 - CSS3: diseño visual y presentación de los componentes.
 - CSS Responsive: adaptación de la interfaz a diferentes tamaños de pantalla.
 
+
 ### Backend
 
 - Node.js: entorno de ejecución de JavaScript.
 - Express.js: framework para desarrollar la API REST.
 - Mongoose: modelado y gestión de documentos de MongoDB.
-- CORS: permite gestionar las solicitudes entre diferentes orígenes.
+- CORS: gestión de solicitudes entre diferentes orígenes.
 - dotenv: administración de variables de entorno.
 - Nodemon: reinicio automático del servidor durante el desarrollo.
+- bcryptjs: cifrado seguro de contraseñas mediante funciones hash.
+- jsonwebtoken (JWT): generación y verificación de tokens para autenticar usuarios.
 
 ### Base de datos
 
@@ -218,13 +223,13 @@ cp .env.example .env
 Abrir el archivo `.env` y configurar los datos de conexión:
 
 ```env
+
 PORT=3000
 MONGODB_URI=mongodb+srv://USUARIO:CONTRASENA@CLUSTER.mongodb.net/sistema_rescate_animal?retryWrites=true&w=majority
+JWT_SECRET=REEMPLAZAR_CON_UNA_CLAVE_ALEATORIA_SEGURA
 ```
-
 Sustituir `USUARIO`, `CONTRASENA` y `CLUSTER` por los datos correspondientes de MongoDB Atlas.
-
-No publicar las credenciales reales en GitHub.
+La variable JWT_SECRET se utiliza para firmar y verificar los tokens de autenticación. Se debe configurar una clave aleatoria y segura en el archivo .env. El archivo .env.example proporciona una plantilla de configuración sin credenciales reales.
 
 ### 7.3 Iniciar el servidor
 
@@ -261,6 +266,16 @@ La API utiliza la dirección base:
 
 `http://localhost:3000`
 
+
+### Autenticación de usuarios
+
+La API incorpora un sistema de autenticación mediante JSON Web Tokens (JWT), que permite registrar usuarios e iniciar sesión.
+
+| Método | Endpoint | Descripción | Autenticación |
+|---|---|---|---|
+| POST | `/auth/registro` | Registrar un nuevo usuario. | No requiere |
+| POST | `/auth/login` | Iniciar sesión y obtener un token JWT. | No requiere |
+
 | Método | Endpoint | Descripción |
 |---|---|---|
 | GET | `/` | Verificar el funcionamiento del servidor. |
@@ -269,6 +284,48 @@ La API utiliza la dirección base:
 | POST | `/rescates` | Registrar un nuevo rescate. |
 | PUT | `/rescates/:id` | Actualizar un rescate. |
 | DELETE | `/rescates/:id` | Eliminar un rescate. |
+
+
+### Ejemplo de registro de usuario
+
+Solicitud POST a:
+
+`http://localhost:3000/auth/registro`
+
+Cuerpo JSON:
+
+```json
+{
+  "nombre": "Administrador de Prueba",
+  "correo": "admin@rescateanimal.com",
+  "password": "********"
+}
+```
+
+La API registra al usuario y almacena su contraseña protegida mediante bcryptjs. La respuesta incluye los datos básicos del usuario, sin exponer la contraseña.
+
+### Ejemplo de inicio de sesión
+
+Solicitud POST a:
+
+`http://localhost:3000/auth/login`
+
+Cuerpo JSON:
+
+```json
+{
+  "correo": "admin@rescateanimal.com",
+  "password": "********"
+}
+```
+
+Si las credenciales son correctas, la API devuelve un token JWT que permite acceder a las rutas protegidas de rescates.
+
+### Protección de las rutas
+
+El middleware `authMiddleware.js` verifica la validez del token recibido en el encabezado `Authorization`.
+
+Si el token es válido, permite continuar con la solicitud. Si está ausente, es incorrecto o ha expirado, devuelve una respuesta HTTP 401 (Unauthorized).
 
 ### Ejemplo de registro de un rescate
 
@@ -291,9 +348,10 @@ Cuerpo JSON:
 
 La API devuelve una respuesta de confirmación junto con los datos del rescate registrado y su identificador.
 
+
 ## 9. Evidencias de funcionamiento
 
-Las siguientes capturas muestran la ejecución del backend, la conexión con MongoDB Atlas y las pruebas realizadas con Postman.
+Las siguientes capturas muestran la ejecución del backend, la conexión con MongoDB Atlas, las pruebas de autenticación y las operaciones CRUD realizadas mediante Postman.
 
 ### 9.1 Ejecución del servidor backend
 
@@ -303,33 +361,71 @@ Las siguientes capturas muestran la ejecución del backend, la conexión con Mon
 
 ![Conexión con MongoDB Atlas](docs/capturas/conexion-atlas.png)
 
-### 9.3 Registro de un rescate - POST
+### 9.3 Registro e inicio de sesión
 
+![Registro de usuario](docs/capturas/registro-usuario.png)
+
+![Inicio de sesión](docs/capturas/inicio-sesion.png)
+
+### 9.4 Almacenamiento seguro de usuarios
+
+![Usuario en MongoDB](docs/capturas/usuario-mongodb.png)
+
+### 9.5 Protección de rutas mediante JWT
+
+![Acceso sin token](docs/capturas/acceso-sin-token.png)
+
+![Acceso con token](docs/capturas/acceso-con-token.png)
+
+![Token inválido](docs/capturas/token-invalido.png)
+
+### 9.6 Validaciones de autenticación
+
+![Correo duplicado](docs/capturas/correo-duplicado.png)
+
+![Campos obligatorios](docs/capturas/campos-obligatorios.png)
+
+![Contraseña incorrecta](docs/capturas/contrasena-incorrecta.png)
+
+![Longitud mínima de contraseña](docs/capturas/contrasena-minima.png)
+
+### 9.7 Operaciones CRUD de rescates
+
+**Registro de rescate:**
 ![Crear rescate](docs/capturas/crear-rescate.png)
 
-### 9.4 Consulta de rescates - GET
-
+**Consulta de rescates:**
 ![Consultar rescates](docs/capturas/consultar-rescates.png)
 
-### 9.5 Eliminación de un rescate - DELETE
+**Actualización de rescate:**
+![Actualizar rescate](docs/capturas/actualiza_rescate.png)
 
+**Eliminación de rescate:**
 ![Eliminar rescate](docs/capturas/eliminar-rescate.png)
 
-### 9.6 Evidencia adicional
+**Evidencia del CRUD autenticado:**
+![CRUD autenticado](docs/capturas/crud-autenticado.png)
 
-![Evidencia adicional](docs/capturas/Captura%20de%20pantalla%202026-12-24%20103008.png)
 
 ## 10. Seguridad y buenas prácticas
 
-El proyecto utiliza variables de entorno para proteger las credenciales de conexión a MongoDB Atlas. El archivo `.env` se encuentra excluido del control de versiones mediante `.gitignore`.
+El backend incorpora mecanismos básicos de seguridad para proteger la información y controlar el acceso a las operaciones de la API.
 
-Asimismo, se separaron las responsabilidades del backend en modelos, controladores, rutas y configuración, facilitando el mantenimiento y la ampliación de la aplicación.
+Entre las medidas implementadas se encuentran:
+- **Protección de contraseñas:** se utiliza bcryptjs para generar hashes de las contraseñas antes de almacenarlas en MongoDB.
+- **Autenticación JWT:** se utiliza JSON Web Token para generar tokens de acceso durante el inicio de sesión. Los tokens tienen una duración de dos horas.
+- **Middleware de autenticación:** el archivo `authMiddleware.js` verifica los tokens recibidos mediante el encabezado `Authorization` antes de permitir el acceso a las rutas de rescates.
+- **Validación de datos:** se comprueban los campos obligatorios, la longitud mínima de las contraseñas y la existencia de correos electrónicos duplicados.
+- **Variables de entorno:** las credenciales de MongoDB y la clave JWT se almacenan en el archivo local `.env`, excluido del control de versiones mediante `.gitignore`.
+- **Organización del código:** se separan modelos, controladores, rutas, middleware y configuración para facilitar el mantenimiento del sistema.
 
 ## 11. Estado actual del proyecto
 
-El proyecto cuenta con un prototipo de interfaz web desarrollado con HTML5 y CSS3, una biblioteca de componentes UI Kit y un backend funcional con operaciones CRUD conectadas a MongoDB Atlas.
+El proyecto cuenta con un prototipo de interfaz web desarrollado con HTML5 y CSS3, una biblioteca de componentes UI Kit y un backend funcional desarrollado con Node.js y Express, conectado a MongoDB Atlas.
 
-Las pruebas realizadas con Postman permitieron verificar el registro, consulta, actualización y eliminación de casos de rescate, así como la persistencia de la información en la base de datos.
+El backend permite realizar las operaciones CRUD para la gestión de casos de rescate animal e incorpora un sistema de autenticación de usuarios mediante bcryptjs y JSON Web Tokens (JWT). Las rutas de rescates están protegidas mediante un middleware que verifica los tokens de acceso.
+
+Las pruebas realizadas con Postman permitieron comprobar el registro e inicio de sesión de usuarios, la validación de credenciales, la protección de las rutas, el rechazo de tokens inválidos y el funcionamiento de las operaciones de registro, consulta, actualización y eliminación de rescates.
 
 La integración completa del frontend con la API y el despliegue de la aplicación podrán desarrollarse en las siguientes etapas del proyecto.
 
