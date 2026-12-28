@@ -4,6 +4,7 @@ require('dotenv').config();
 
 const connectDB = require('./config/database');
 const rescateRoutes = require('./routes/rescateRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(express.json());
 
 // Rutas
 app.use('/rescates', rescateRoutes);
+app.use('/auth', authRoutes);
 
 // Ruta principal
 app.get('/', (req, res) => {

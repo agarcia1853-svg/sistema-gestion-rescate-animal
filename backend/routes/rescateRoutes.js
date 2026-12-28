@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
+const verificarToken = require('../middleware/authMiddleware');
+
 const {
     obtenerRescates,
     obtenerRescatePorId,
@@ -10,18 +12,18 @@ const {
 } = require('../controllers/rescateController');
 
 // Consultar todos los rescates
-router.get('/', obtenerRescates);
+router.get('/', verificarToken, obtenerRescates);
 
 // Consultar un rescate por ID
-router.get('/:id', obtenerRescatePorId);
+router.get('/:id', verificarToken, obtenerRescatePorId);
 
 // Registrar un nuevo rescate
-router.post('/', crearRescate);
+router.post('/', verificarToken, crearRescate);
 
 // Actualizar un rescate
-router.put('/:id', actualizarRescate);
+router.put('/:id', verificarToken, actualizarRescate);
 
 // Eliminar un rescate
-router.delete('/:id', eliminarRescate);
+router.delete('/:id', verificarToken, eliminarRescate);
 
 module.exports = router;
